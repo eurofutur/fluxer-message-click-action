@@ -47,6 +47,7 @@ Then quit Fluxer completely (tray icon › Quit) and start it again. Windows: qu
 - The app functions (edit, reply, delete, pin, copy, react, thread) are resolved by source path through the `module-map.json` Fluxer ships, the first time a message is clicked; nothing in the app is patched.
 - A triple click arrives after a double click: when a triple action is set, the double action waits 300 ms for a possible third click.
 - *Quote* has no equivalent in Fluxer: the content is put in the composer as a block quote (`> …`).
+- Fluxer has a double click of its own on messages (edit yours, reply to the others, when its "double click actions" setting is on). It is kept out of the way when the extension has an action for the double or the triple click; set both to *None* to get it back. Alt + click is Fluxer's *mark as unread*: keep that in mind if you choose Alt as the modifier key.
 
 ## Development
 

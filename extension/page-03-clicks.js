@@ -67,8 +67,22 @@ document.addEventListener(
 	true,
 );
 
+// Fluxer has a double click of its own on messages (edit yours, reply to the
+// others; its "double click actions" setting). It is kept out of the way only
+// when this extension has an action for that double or triple click; with
+// both set to None, the app's own double click still applies.
+document.addEventListener(
+	'dblclick',
+	(event) => {
+		const hit = hitOf(event);
+		if (!hit) return;
+		if (actionOf('double', hit.own) !== 'none' || actionOf('triple', hit.own) !== 'none') event.stopPropagation();
+	},
+	true,
+);
+
+// Capture phase: the app's own click handlers never see a click that means an action.
 document.addEventListener('click', (event) => {
-	if (event.defaultPrevented) return;
 	const hit = hitOf(event);
 	if (!hit) return;
 	const kind = kindOf(event);
@@ -93,7 +107,7 @@ document.addEventListener('click', (event) => {
 		return;
 	}
 	fire('mod', hit);
-});
+}, true);
 
 // Keys other than Shift, Ctrl, Alt and Meta are not reported by mouse events: they are tracked here.
 window.addEventListener('keydown', (event) => held.add(event.key), true);

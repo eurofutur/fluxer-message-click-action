@@ -141,7 +141,7 @@ fluxing.registerSettings((container, ui) => {
 	const mod = keyLabel(state.settings.modKey);
 	const clicks = ui.section(
 		say('Actions', 'Actions'),
-		say('Ce que fait un clic sur le corps d\'un message. Les liens, boutons, images et réactions gardent leur propre clic. Une action que vous n\'avez pas le droit de faire sur ce message ne fait rien.', 'What a click on the body of a message does. Links, buttons, pictures and reactions keep their own click. An action you may not do on that message does nothing.'),
+		say('Ce que fait un clic sur le corps d\'un message. Les liens, boutons, images et réactions gardent leur propre clic. Une action que vous n\'avez pas le droit de faire sur ce message ne fait rien. « Aucune » pour le double et le triple clic laisse le double clic de Fluxer (modifier ou répondre, selon son réglage).', 'What a click on the body of a message does. Links, buttons, pictures and reactions keep their own click. An action you may not do on that message does nothing. "None" on both the double and the triple click leaves Fluxer\'s own double click (edit or reply, per its setting).'),
 	);
 	clicks.content.append(
 		el('h4', 'mca-group', say(`${mod} + clic`, `${mod} + click`)),
