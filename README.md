@@ -30,16 +30,24 @@ The actions are the app's own (the same the message menu runs), with the app's o
 
 ## Install
 
+One line (needs `git`):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/eurofutur/fluxing/main/scripts/get.sh | bash -s -- fluxer-message-click-action
+```
+
+Or from a clone:
+
 ```sh
 git clone --recursive https://github.com/eurofutur/fluxer-message-click-action.git
 cd fluxer-message-click-action
-./install.sh
+scripts/install.sh
 ```
 
-Then quit Fluxer completely (tray icon › Quit) and start it again. Windows: quit Fluxer, then `powershell -ExecutionPolicy Bypass -File install.ps1` (experimental, no admin rights). If Fluxing is already installed, the extension can also be installed from *Settings › Extensions*.
+Then quit Fluxer completely (tray icon › Quit) and start it again. Windows: quit Fluxer, then `powershell -ExecutionPolicy Bypass -File scripts\install.ps1` from a clone (experimental, no admin rights). If Fluxing is already installed, the extension can also be installed from *Settings › Extensions*.
 
 > [!TIP]
-> Update from the app: *Settings › Extensions › MessageClickAction › Update*. From the repository: `git pull --recurse-submodules && ./install.sh`. Remove with `./uninstall.sh`.
+> Update from the app: *Settings › Extensions › MessageClickAction › Update*, or run the one line again. From a clone: `git pull --recurse-submodules && scripts/install.sh`. Remove with `scripts/uninstall.sh`.
 
 ## How it works
 
@@ -51,4 +59,4 @@ Then quit Fluxer completely (tray icon › Quit) and start it again. Windows: qu
 
 ## Development
 
-`node --test test/` (Node ≥ 22.5). No dependency, no build. The extension is in `extension/`: `main.cjs` in the main process (settings only), `page-*.js` and `style.css` in the page, loaded in order. Built on [Fluxing](https://github.com/eurofutur/fluxing).
+`node --test test/` (Node ≥ 22.5). No dependency, no build. The extension is in `extension/`: `main.cjs` in the main process (settings only), `page-*.js` and `style.css` in the page, loaded in order. `scripts/` holds the install, uninstall and doctor wrappers; `fluxing/` is the submodule. Built on [Fluxing](https://github.com/eurofutur/fluxing).
