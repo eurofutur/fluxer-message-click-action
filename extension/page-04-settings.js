@@ -105,36 +105,67 @@ function actionRow(slot, label, description) {
 	return row;
 }
 
-/** A button that shows the modifier key and records the next key pressed. */
-function keyRecorder() {
-	const button = el('button', 'mca-key', keyLabel(state.settings.modKey));
-	button.type = 'button';
+/**
+ * Shows the modifier key and records the next key pressed. It is a read-only
+ * text field, not a button: Fluxer takes every key typed outside a text field
+ * (to send it to the message box), so a key pressed on a button never reaches it.
+ */
+function keyRecorder(onRecorded) {
+	const input = el('input', 'mca-key');
+	input.type = 'text';
+	input.readOnly = true;
+	input.spellcheck = false;
+	input.setAttribute('aria-label', say('Touche du clic modifié', 'Modifier key'));
 	let recording = false;
+	const show = () => {
+		input.value = recording ? say('Appuyez sur une touche…', 'Press a key…') : keyLabel(state.settings.modKey);
+		input.classList.toggle('mca-key-recording', recording);
+	};
+	const start = () => {
+		recording = true;
+		show();
+	};
 	const stop = () => {
 		recording = false;
-		button.classList.remove('mca-key-recording');
-		button.textContent = keyLabel(state.settings.modKey);
-		document.removeEventListener('keydown', onKey, true);
+		show();
 	};
-	const onKey = (event) => {
+	input.addEventListener('mousedown', (event) => {
+		event.preventDefault();
+		if (recording) {
+			stop();
+			input.blur();
+			return;
+		}
+		input.focus();
+		start();
+	});
+	input.addEventListener('keydown', (event) => {
+		if (!recording) {
+			if (event.key === 'Enter' || event.key === ' ') {
+				event.preventDefault();
+				start();
+			}
+			return;
+		}
+		// The key is ours: nothing else in the app reacts to it (the Escape of the settings window included).
 		event.preventDefault();
 		event.stopPropagation();
-		if (event.key === 'Escape') return stop();
+		if (event.key === 'Escape') {
+			stop();
+			return;
+		}
+		if (event.key === 'Dead' || event.key === 'Unidentified' || event.isComposing) return;
 		state.settings.modKey = event.key;
 		saveSettings();
 		stop();
-	};
-	button.addEventListener('click', () => {
-		if (recording) return stop();
-		recording = true;
-		button.classList.add('mca-key-recording');
-		button.textContent = say('Appuyez sur une touche…', 'Press a key…');
-		document.addEventListener('keydown', onKey, true);
+		input.blur();
+		onRecorded?.();
 	});
-	button.addEventListener('blur', () => {
+	input.addEventListener('blur', () => {
 		if (recording) stop();
 	});
-	return button;
+	show();
+	return input;
 }
 
 fluxing.registerSettings((container, ui) => {
@@ -160,7 +191,7 @@ fluxing.registerSettings((container, ui) => {
 	const keyRow = el('div', 'mca-row');
 	const keyText = el('div', 'mca-row-text');
 	keyText.append(el('span', 'mca-row-label', say('Touche', 'Key')), el('span', 'mca-row-description', say('Cliquez, puis appuyez sur la touche. Échap annule.', 'Click, then press the key. Escape cancels.')));
-	keyRow.append(keyText, keyRecorder());
+	keyRow.append(keyText, keyRecorder(() => fluxing.refreshSettings()));
 	key.content.append(keyRow);
 	container.append(key.element);
 

@@ -127,8 +127,17 @@
 /* The key recorder */
 .mca-key {
 	justify-content: center;
-	min-width: 7rem;
+	width: 11rem;
+	min-width: 0;
+	box-sizing: border-box;
 	font-weight: 600;
+	text-align: center;
+	caret-color: transparent;
+	user-select: none;
+	outline: none;
+}
+.mca-key:focus {
+	border-color: var(--brand-primary, #5865f2);
 }
 .mca-key-recording {
 	border-color: var(--brand-primary, #5865f2);
