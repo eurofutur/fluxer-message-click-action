@@ -40,10 +40,14 @@ function select({value, options, onChange, label}) {
 		document.removeEventListener('mousedown', onOutside, true);
 		document.removeEventListener('keydown', onKey, true);
 		window.removeEventListener('resize', close);
-		window.removeEventListener('scroll', close, true);
+		window.removeEventListener('scroll', onScroll, true);
 	};
 	const onOutside = (event) => {
 		if (list && !list.contains(event.target) && !button.contains(event.target)) close();
+	};
+	// A scroll anywhere but in the list itself (the page behind it moved) closes it.
+	const onScroll = (event) => {
+		if (list && event.target !== list) close();
 	};
 	const onKey = (event) => {
 		if (event.key === 'Escape') {
@@ -86,7 +90,7 @@ function select({value, options, onChange, label}) {
 		document.addEventListener('mousedown', onOutside, true);
 		document.addEventListener('keydown', onKey, true);
 		window.addEventListener('resize', close);
-		window.addEventListener('scroll', close, true);
+		window.addEventListener('scroll', onScroll, true);
 	};
 	button.addEventListener('click', open);
 	return button;
