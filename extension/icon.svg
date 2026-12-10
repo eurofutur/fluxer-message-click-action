@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MessageClickAction">
-  <!-- MessageClickAction: a Bibata pointer in the blue square. It hops three times (a triple click), then rests. Loops. -->
+  <!-- MessageClickAction: a Bibata pointer in the blue square. It zooms in and out three times (a triple click), then rests. Loops. -->
   <rect width="64" height="64" rx="18" fill="#4641d9"/>
-  <g transform="translate(17.5 12) scale(2.1)">
+  <g transform="translate(32 33)">
     <g>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.2;0 0;0 -2.2;0 0;0 -2.2;0 0;0 0" keyTimes="0;0.05;0.1;0.15;0.2;0.25;0.3;1" dur="2.8s" repeatCount="indefinite" calcMode="spline" keySplines=".3 0 .5 1;.5 0 .7 1;.3 0 .5 1;.5 0 .7 1;.3 0 .5 1;.5 0 .7 1;0 0 1 1"/>
-      <path d="M0.99 0.84Q0 0 0.00 1.30L0.00 16.00Q0 17 0.77 16.36L4.06 13.65Q4.6 13.2 4.90 13.83L7.18 18.69Q7.6 19.6 8.52 19.21L10.48 18.39Q11.4 18 10.98 17.09L8.70 12.23Q8.4 11.6 9.10 11.60L12.60 11.60Q13.6 11.6 12.84 10.95Z" fill="#1a1a1a" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
+      <animateTransform attributeName="transform" type="scale" values="1;1.14;1;1.14;1;1.14;1;1" keyTimes="0;0.05;0.1;0.15;0.2;0.25;0.3;1" dur="2.8s" repeatCount="indefinite" calcMode="spline" keySplines=".3 0 .5 1;.5 0 .7 1;.3 0 .5 1;.5 0 .7 1;.3 0 .5 1;.5 0 .7 1;0 0 1 1"/>
+      <path transform="scale(2.45) translate(-6.3 -7.8)" d="M2.21 1.72Q0 0 0.00 2.80L0.00 12.40Q0 14.2 1.47 13.16L3.52 11.70Q4.5 11 4.94 12.12L5.68 14.02Q6.3 15.6 7.89 15.00L8.41 14.80Q10 14.2 9.24 12.68L8.25 10.69Q7.8 9.8 8.80 9.80L10.80 9.80Q12.6 9.8 11.18 8.69Z" fill="#fff" stroke="#1e1f22" stroke-width="0.6" stroke-linejoin="round"/>
     </g>
   </g>
 </svg>
