@@ -1,0 +1,137 @@
+/* fluxer-message-click-action: the extension's page in Settings › Extensions. */
+
+.mca-group {
+	margin: 0.75rem 0 0.25rem;
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	color: var(--text-primary-muted, var(--text-tertiary, #949ba4));
+}
+.mca-group:first-child {
+	margin-top: 0;
+}
+.mca-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.5rem 0;
+	border-bottom: 1px solid var(--background-modifier-accent, rgba(255, 255, 255, 0.06));
+}
+.mca-row:last-child {
+	border-bottom: 0;
+}
+.mca-row-text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	min-width: 0;
+}
+.mca-row-label {
+	color: var(--text-primary, #f2f3f5);
+	font-size: 0.9375rem;
+	font-weight: 500;
+}
+.mca-row-description {
+	color: var(--text-primary-muted, var(--text-tertiary, #949ba4));
+	font-size: 0.8125rem;
+}
+
+/* The drop-down */
+.mca-select,
+.mca-key {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-width: 11rem;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--background-modifier-accent, rgba(255, 255, 255, 0.08));
+	border-radius: 0.5rem;
+	background: var(--background-tertiary, #1e1f22);
+	color: var(--text-primary, #f2f3f5);
+	font: inherit;
+	font-size: 0.875rem;
+	text-align: left;
+	cursor: pointer;
+}
+.mca-select:hover,
+.mca-key:hover,
+.mca-select[aria-expanded='true'] {
+	border-color: var(--brand-primary, #5865f2);
+}
+.mca-select:focus-visible,
+.mca-key:focus-visible {
+	outline: 2px solid var(--brand-primary, #5865f2);
+	outline-offset: 2px;
+}
+.mca-select-value {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.mca-select-chevron {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	color: var(--text-primary-muted, var(--text-tertiary, #949ba4));
+}
+.mca-select-chevron svg {
+	width: 100%;
+	height: 100%;
+}
+.mca-select-list {
+	position: fixed;
+	z-index: 10000;
+	display: flex;
+	flex-direction: column;
+	padding: 0.375rem;
+	overflow-y: auto;
+	border: 1px solid var(--background-modifier-accent, rgba(255, 255, 255, 0.08));
+	border-radius: 0.5rem;
+	background: var(--background-floating, var(--background-tertiary, #1e1f22));
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.mca-select-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding: 0.5rem 0.75rem;
+	border: 0;
+	border-radius: 0.375rem;
+	background: transparent;
+	color: var(--text-primary, #f2f3f5);
+	font: inherit;
+	font-size: 0.875rem;
+	text-align: left;
+	cursor: pointer;
+}
+.mca-select-item:hover,
+.mca-select-item:focus-visible {
+	background: var(--background-modifier-hover, rgba(255, 255, 255, 0.06));
+	outline: none;
+}
+.mca-select-check {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+}
+.mca-select-check svg {
+	width: 100%;
+	height: 100%;
+}
+
+/* The key recorder */
+.mca-key {
+	justify-content: center;
+	min-width: 7rem;
+	font-weight: 600;
+}
+.mca-key-recording {
+	border-color: var(--brand-primary, #5865f2);
+	color: var(--text-primary-muted, var(--text-tertiary, #949ba4));
+	font-weight: 400;
+}

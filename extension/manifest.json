@@ -1,0 +1,12 @@
+{
+	"id": "fluxer-message-click-action",
+	"name": "MessageClickAction",
+	"description": "Double click, triple click or modifier click a message to edit, reply, delete, quote, copy, react, pin or open its thread. Every action is configurable.",
+	"version": "1.0.0",
+	"repo": "eurofutur/fluxer-message-click-action",
+	"main": "main.cjs",
+	"renderer": ["page-01-core.js", "page-02-actions.js", "page-03-clicks.js", "page-04-settings.js"],
+	"style": "style.css",
+	"icon": "icon.svg",
+	"files": ["main.cjs", "page-01-core.js", "page-02-actions.js", "page-03-clicks.js", "page-04-settings.js", "style.css", "icon.svg"]
+}
