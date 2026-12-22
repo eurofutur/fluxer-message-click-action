@@ -137,11 +137,12 @@ function ensureInternals() {
 
 function report(text) {
 	console.warn(`${TAG} ${text}`);
-	fluxing.request('log', {text}).catch(() => {});
+	fluxing.log(text);
 }
 
-// --- Settings, kept by the main-process side in the Fluxer profile ---
+// --- Settings, kept by Fluxing in a small file in the Fluxer profile ---
 
+/** Keeps only what the extension stores, with a known value for every field. */
 function applySettings(value) {
 	const next = structuredClone(DEFAULTS);
 	for (const slot of SLOTS) {
@@ -155,11 +156,11 @@ function applySettings(value) {
 }
 
 function saveSettings() {
-	fluxing.request('save', state.settings).catch((error) => report(`save failed: ${error?.message ?? error}`));
+	fluxing.settings.write(state.settings).catch((error) => report(`save failed: ${error?.message ?? error}`));
 }
 
-fluxing
-	.request('load')
+fluxing.settings
+	.read()
 	.then((value) => {
 		applySettings(value);
 		state.settingsLoaded = true;
